@@ -41,7 +41,7 @@ def g_icon():
 
 
 def g_dice():
-    bg = gradient_angle(S, S, [(0, (20, 190, 220)), (.5, (60, 90, 220)), (1, (120, 40, 170))], 70)
+    bg = gradient_angle(S, S, [(0, (125, 211, 252)), (.5, (14, 165, 233)), (1, (3, 20, 40))], 70)
 
     def draw(t):
         f = Frame(bg)
@@ -79,7 +79,7 @@ def g_ring():
 
 
 def g_c4():
-    bg = gradient(S, S, [(0, (255, 170, 80)), (.55, (240, 70, 110)), (1, (100, 24, 120))])
+    bg = gradient(S, S, [(0, (56, 189, 248)), (.55, (3, 105, 161)), (1, (3, 8, 18))])
     cell = 54
     bw, bh = cell * 8, cell * 7
     moves = [(0, 0), (1, 1), (0, 1), (1, 2), (0, 3), (1, 2), (0, 2), (1, 3), (0, 4), (1, 3), (0, 3)]
@@ -132,7 +132,7 @@ def g_c4():
 
 
 def g_slot():
-    bg = gradient(S, S, [(0, (30, 10, 70)), (.6, (120, 30, 140)), (1, (255, 110, 120))])
+    bg = gradient(S, S, [(0, (2, 6, 14)), (.6, (7, 89, 133)), (1, (56, 189, 248))])
     games = ['tic_tac_toe', 'star_siege', 'reversi', 'tower_rise', 'air_hockey', 'neon_runner', 'memory_match', 'brick_breaker', 'sky_hopper']
     cw = 120
     T = 5.0
@@ -148,7 +148,7 @@ def g_slot():
 
     def draw(t):
         f = Frame(bg)
-        f.rrect(S / 2, S * .52, S * .86, S * .72, 40, (255, 70, 130), 1.0, outline=(255, 214, 90), ow=10)
+        f.rrect(S / 2, S * .52, S * .86, S * .72, 40, (14, 165, 233), 1.0, outline=(186, 230, 253), ow=10)
         f.text('SURPRISE ME', S / 2, S * .17, 44, YEL, 1, 'Boogaloo')
         f.rrect(S / 2, S * .5, S * .76, S * .36, 22, (250, 244, 255))
         stops = [2.2, 2.8, 3.4]

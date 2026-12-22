@@ -51,7 +51,7 @@ def end_card(f, t, L, dark=True, accent=CORAL, cta=True, name='PlayBox', tag='30
         pa = clamp((t - .9) / .5)
         pw, ph = m * (.62 if L.port else .5), m * .1
         py = H * (.80 if L.port else .83)
-        f.rrect(W / 2, py + ph * .06, pw, ph, ph / 2, (150, 20, 70), pa * .8, scale=lerp(.9, 1, out_back((t - .9) / .6)))
+        f.rrect(W / 2, py + ph * .06, pw, ph, ph / 2, (3, 80, 130), pa * .8, scale=lerp(.9, 1, out_back((t - .9) / .6)))
         f.rrect(W / 2, py, pw, ph, ph / 2, accent, pa, scale=lerp(.9, 1, out_back((t - .9) / .6)))
         f.text('Free on Android', W / 2, py, m * .044, WHITE, pa, 'Rubik')
     f.text(foot, W / 2, H * (.92 if L.port else .94), m * .028, sub, clamp((t - 1.2) / .6) * .9, 'Medium')

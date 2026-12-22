@@ -81,7 +81,7 @@ def v_dice(L):
     W, H = L.W, L.H
     dev = L.device(.50 if L.port else .76)
     m = min(W, H)
-    bg = gradient_angle(W, H, [(0, (20, 190, 220)), (.5, (60, 90, 220)), (1, (120, 40, 170))], 70)
+    bg = gradient_angle(W, H, [(0, (125, 211, 252)), (.5, (14, 165, 233)), (1, (3, 20, 40))], 70)
     R = m * (.105 if L.port else .10)
     cy0 = H * (.52 if L.port else .55)
     xs = [-3.0, 0, 3.0]
@@ -123,7 +123,7 @@ def v_dice(L):
             put_device(f, dev, dev.face('14-nearby'), L.dx, L.dy + (1 - e_) * H * .5 + out * H * .5, yaw=lerp(60, -8, e_) + 10 * math.sin(t), pitch=3, alpha=e_ * (1 - out))
             L.caption(f, 'Play together.\nNo internet.', 'Same Wi-Fi or hotspot.', win(t, 8.5, 12.4, .4))
         if t >= 12.3:
-            f.img.alpha_composite(Image.new('RGBA', (W, H), (80, 40, 170, int(255 * clamp((t - 12.3) / .5)))))
+            f.img.alpha_composite(Image.new('RGBA', (W, H), (3, 16, 32, int(255 * clamp((t - 12.3) / .5)))))
             end_card(f, t - 12.5, L)
         return f.rgb()
     return 15.0, draw
@@ -159,7 +159,7 @@ def v_run(L):
     F = W * (.95 if L.port else .62)
     camh = 1.5
     V = 15.0
-    sky = gradient(W, H, [(0, (14, 4, 40)), (.35, (110, 20, 120)), (.4, (255, 110, 120)), (.401, (20, 6, 40)), (1, (10, 4, 28))])
+    sky = gradient(W, H, [(0, (2, 4, 12)), (.35, (7, 60, 110)), (.4, (56, 189, 248)), (.401, (3, 8, 16)), (1, (2, 4, 10))])
     lanes = [-1.5, 0, 1.5]
     # player plan: (time, lane)
     plan = [(0, 1), (3.0, 0), (4.4, 1), (5.8, 2), (7.2, 1), (8.4, 0), (9.6, 1)]
@@ -219,7 +219,7 @@ def v_run(L):
             for sx in (-3.8, 3.8):
                 a, b = P(sx, 0, zz, camx), P(sx, 3.0, zz, camx)
                 w = max(2, int(F / zz * .1))
-                f.img.paste((255, 70, 160) if sx < 0 else (60, 230, 255), (int(a[0] - w / 2), int(b[1]), int(a[0] + w / 2), int(a[1])))
+                f.img.paste((56, 189, 248) if sx < 0 else (186, 230, 253), (int(a[0] - w / 2), int(b[1]), int(a[0] + w / 2), int(a[1])))
         # objects far -> near
         objs = []
         for tc, lane, kind in obstacles:
@@ -229,7 +229,7 @@ def v_run(L):
         for z, lane, kind in sorted(objs, reverse=True):
             x = lanes[lane]
             if kind == 'box':
-                cuboid3(f, x, 1.2, 1.0, z, camx, P, (255, 60, 160), alpha=clamp((70 - z) / 20))
+                cuboid3(f, x, 1.2, 1.0, z, camx, P, (56, 189, 248), alpha=clamp((70 - z) / 20))
             else:
                 a = P(x, .9, z, camx)
                 r = F / z * .38
@@ -259,7 +259,7 @@ def v_run(L):
         if 9.6 <= t < 13.0:
             e = ease((t - 9.6) / .8)
             out = ease((t - 12.4) / .6)
-            f.img.alpha_composite(Image.new('RGBA', (W, H), (10, 4, 28, int(200 * e * (1 - out)))))
+            f.img.alpha_composite(Image.new('RGBA', (W, H), (3, 8, 18, int(200 * e * (1 - out)))))
             names = ['sky_hopper', 'orbit_defense', 'star_siege'] if True else []
             cw = int(m * (.34 if L.port else .24))
             for i, g in enumerate(names):
@@ -273,8 +273,8 @@ def v_run(L):
             f.text('ENDLESS ARCADE', W / 2, H * (.14 if L.port else .16), L.big * 1.0, WHITE, e * (1 - out), 'Boogaloo')
             f.text('Easy · Medium · Hard', W / 2, H * (.14 if L.port else .16) + L.big * .75, L.small, (60, 230, 255), e * (1 - out), 'Rubik')
         if t >= 12.7:
-            f.img.alpha_composite(Image.new('RGBA', (W, H), (10, 4, 28, int(255 * clamp((t - 12.7) / .5)))))
-            end_card(f, t - 12.9, L, accent=(255, 60, 160))
+            f.img.alpha_composite(Image.new('RGBA', (W, H), (3, 8, 18, int(255 * clamp((t - 12.7) / .5)))))
+            end_card(f, t - 12.9, L, accent=(56, 189, 248))
         return f.rgb()
 
     def lane_x(t):
@@ -348,7 +348,7 @@ def v_vs(L):
     W, H = L.W, L.H
     m = min(W, H)
     dev = L.device(.40 if L.port else .66)
-    bg = gradient_angle(W, H, [(0, (255, 120, 80)), (.5, HOTPINK), (.5001, (20, 160, 220)), (1, (30, 60, 180))], 60)
+    bg = gradient_angle(W, H, [(0, (56, 189, 248)), (.5, (3, 105, 161)), (.5001, (5, 10, 20)), (1, (12, 40, 70))], 60)
     ay, by = (H * (.62 if L.port else .55)), (H * (.62 if L.port else .55))
     ax, bx = W * (.25 if L.port else .27), W * (.75 if L.port else .73)
     rs = random.Random(2)
@@ -409,7 +409,7 @@ def v_vs(L):
             f.text('SAME-SEED RACE', W / 2, H * (.26 if L.port else .27), L.big * .75, YEL, win(t, 7.6, 11.8, .3), 'Boogaloo', spacing=.1)
         f.text('Over Wi-Fi or a hotspot.', W / 2, H * (.90 if L.port else .90), L.small, WHITE, win(t, 4.4, 12.0, .4), 'Rubik')
         if t >= 12.2:
-            f.img.alpha_composite(Image.new('RGBA', (W, H), (60, 40, 150, int(255 * clamp((t - 12.2) / .5)))))
+            f.img.alpha_composite(Image.new('RGBA', (W, H), (3, 16, 32, int(255 * clamp((t - 12.2) / .5)))))
             end_card(f, t - 12.4, L)
         return f.rgb()
     return 14.8, draw
@@ -563,11 +563,11 @@ def v_road(L):
         if t >= 9.2:
             e = ease((t - 9.2) / .9)
             out = ease((t - 12.2) / .6)
-            f.img.alpha_composite(Image.new('RGBA', (W, H), (70, 30, 140, int(210 * e * (1 - out)))))
+            f.img.alpha_composite(Image.new('RGBA', (W, H), (3, 16, 32, int(210 * e * (1 - out)))))
             put_device(f, dev, dev.face('13-profile'), L.dx, L.dy + (1 - e) * H * .5 + out * H * .5, yaw=lerp(-55, -8, e) + 8 * math.sin(t), pitch=3, alpha=e * (1 - out))
             L.caption(f, 'Earn stars.\nUnlock games.', '100 levels in every arcade game.', win(t, 9.7, 12.4, .4))
         if t >= 12.4:
-            f.img.alpha_composite(Image.new('RGBA', (W, H), (70, 30, 140, int(255 * clamp((t - 12.4) / .5)))))
+            f.img.alpha_composite(Image.new('RGBA', (W, H), (3, 16, 32, int(255 * clamp((t - 12.4) / .5)))))
             end_card(f, t - 12.6, L)
         return f.rgb()
     return 15.0, draw
@@ -598,7 +598,7 @@ def v_slot(L):
     W, H = L.W, L.H
     dev = L.device(.50 if L.port else .74)
     m = min(W, H)
-    bg = gradient(W, H, [(0, (30, 10, 70)), (.6, (120, 30, 140)), (1, (255, 110, 120))])
+    bg = gradient(W, H, [(0, (2, 6, 14)), (.6, (7, 89, 133)), (1, (56, 189, 248))])
     mw = m * (.86 if L.port else .78)
     mh = mw * 1.12
     if not L.port:
@@ -642,7 +642,7 @@ def v_slot(L):
         my_ = mcy + (1 - clamp(e_in)) * H * .6 + e8 * H * .95 + out * H * .5
         # body
         f.rrect(mx_ + mw * .02, my_ + mh * .02, mw, mh, mw * .09, (20, 6, 40), .5)
-        f.rrect(mx_, my_, mw, mh, mw * .09, (255, 70, 130), 1.0, outline=(255, 214, 90), ow=max(6, int(mw * .02)))
+        f.rrect(mx_, my_, mw, mh, mw * .09, (14, 165, 233), 1.0, outline=(186, 230, 253), ow=max(6, int(mw * .02)))
         f.rrect(mx_, my_ - mh * .38, mw * .78, mh * .17, mw * .05, (40, 12, 80), 1.0, outline=(255, 214, 90), ow=4)
         jp = win(t, 7.1, 9.4, .2)
         f.text('SURPRISE ME', mx_, my_ - mh * .38, mw * .095, YEL if int(t * 6) % 2 == 0 or jp else WHITE, 1, 'Boogaloo')
@@ -708,7 +708,7 @@ def v_slot(L):
                 f.text('Can\'t decide?\nSurprise me.', W * .22, H * .45, L.big * 1.15, WHITE, win(t, 9.7, 12.4, .4), 'Boogaloo', spacing=.05)
                 f.text('Picks a game you\'ve unlocked.', W * .22, H * .72, L.small, MIST, win(t, 9.7, 12.4, .4), 'Medium')
         if t >= 12.3:
-            f.img.alpha_composite(Image.new('RGBA', (W, H), (60, 20, 110, int(255 * clamp((t - 12.3) / .5)))))
+            f.img.alpha_composite(Image.new('RGBA', (W, H), (3, 16, 32, int(255 * clamp((t - 12.3) / .5)))))
             end_card(f, t - 12.5, L)
         return f.rgb()
     return 15.0, draw

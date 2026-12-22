@@ -6,6 +6,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 REPO = pathlib.Path('/home/subrahmanyahegde/Desktop/flutter_projects/subshegde/playbox-mini-games/playbox')
 SHOTS = REPO / 'store/website/screenshots'
+SHOTS_TAB = REPO / 'store/website/screenshots-tablet'  # real tablet captures (1600x2400, downscaled from 2136x3200), same names
 FONTS = REPO / 'assets/fonts/inter'
 ICON = REPO / 'assets/brand/app_icon_1024.png'
 PREV = REPO / 'assets/previews'
@@ -14,11 +15,11 @@ FONT_FILES = {'Boogaloo': REPO / 'assets/fonts/boogaloo/Boogaloo-Regular.ttf',
               'RubikMed': REPO / 'assets/fonts/rubik/Rubik-Medium.ttf',
               'Mono': REPO / 'assets/fonts/space_mono/SpaceMono-Bold.ttf'}
 
-CORAL = (255, 106, 61)
-HOTPINK = (236, 46, 120)
+CORAL = (56, 189, 248)   # sky
+HOTPINK = (14, 165, 233)  # sky deep
 YEL = (255, 204, 51)
 LIME = (132, 204, 22)
-NIGHT = (22, 10, 46)
+NIGHT = (2, 5, 12)
 NAVY = (11, 31, 58)
 NAVY_HIGH = (28, 63, 115)
 DEEP = (6, 14, 28)
@@ -342,7 +343,7 @@ class Device:
         if kind == 'phone':
             aspect, self.bez, self.rad = 1080 / 2424, h * .016, h * .058
         else:
-            aspect, self.bez, self.rad = 1600 / 2560, h * .020, h * .034
+            aspect, self.bez, self.rad = 1600 / 2400, h * .020, h * .034
         self.sh = int(h - 2 * self.bez)
         self.sw = int(self.sh * aspect)
         self.w = int(self.sw + 2 * self.bez)
@@ -360,7 +361,7 @@ class Device:
 
     def screen(self, name):
         if name not in self._screens:
-            self._screens[name] = Image.open(SHOTS / f'{name}.png').convert('RGB').resize((self.sw, self.sh), Image.LANCZOS)
+            self._screens[name] = Image.open((SHOTS_TAB if self.kind == 'tablet' else SHOTS) / f'{name}.png').convert('RGB').resize((self.sw, self.sh), Image.LANCZOS)
         return self._screens[name]
 
     def face(self, name, name2=None, mixv=0.0):

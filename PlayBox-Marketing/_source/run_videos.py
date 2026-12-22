@@ -9,7 +9,7 @@ import pb_b as B
 from common import Lay
 
 OUT = pathlib.Path.home() / 'Desktop/PlayBox-Marketing/videos'
-WORK = pathlib.Path('/tmp/claude-1001/s/224203480185/scratchpad/pbwork')
+WORK = pathlib.Path('/tmp/pbwork')
 WORK.mkdir(parents=True, exist_ok=True)
 FPS = 30
 CONCEPTS = [
@@ -45,7 +45,7 @@ def render(c, fmt):
     d = OUT / fmt
     d.mkdir(parents=True, exist_ok=True)
     out = d / f'PlayBox_{num}_{name}_{fmt}.mp4'
-    dur, draw = vfn(Lay(W, H, 'phone'))
+    dur, draw = vfn(Lay(W, H, 'tablet' if fmt.startswith('tablet') else 'phone'))
     _draw = draw
     n = int(dur * FPS)
     p = subprocess.Popen(

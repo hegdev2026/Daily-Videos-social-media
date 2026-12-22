@@ -11,8 +11,8 @@ NAMES = {'tic_tac_toe': 'Tic Tac Toe', 'connect_four': 'Connect Four', 'reversi'
          'orbit_defense': 'Orbit Defense', 'pong': 'Paddle Battle', 'quiz_battle': 'Quiz Battle', 'maze_race': 'Maze Race'}
 G12 = ['star_siege', 'connect_four', 'tower_rise', 'air_hockey', 'neon_runner', 'reversi', 'brick_breaker', 'memory_match',
        'sky_hopper', 'game_2048', 'tank_battle', 'orbit_defense']
-BG_HOT = [(0, (255, 150, 90)), (.5, HOTPINK), (1, (110, 30, 150))]
-BG_NIGHT = [(0, NIGHT), (.55, (58, 18, 96)), (1, (150, 34, 120))]
+BG_HOT = [(0, (56, 189, 248)), (.5, (3, 105, 161)), (1, (3, 8, 18))]
+BG_NIGHT = [(0, NIGHT), (.55, (6, 36, 66)), (1, (3, 105, 161))]
 
 
 def chips(f, items, cx, cy, size, a=1.0, gap=1.25, color=WHITE, fill=(255, 255, 255)):
@@ -97,7 +97,7 @@ def v_box(L):
                 f.text('Play\nyour way.', W * .27, H * .5, L.big * 1.3, WHITE, win(t, 8.6, 12.0, .4), 'Boogaloo', spacing=.05)
                 chips(f, ['Solo', 'Same device', 'Nearby'], W * .27, H * .72, L.small * .75, win(t, 8.8, 12.0, .4))
         if t >= 12.2:
-            f.img.alpha_composite(Image.new('RGBA', (W, H), (150, 30, 110, int(255 * clamp((t - 12.2) / .5)))))
+            f.img.alpha_composite(Image.new('RGBA', (W, H), (3, 16, 32, int(255 * clamp((t - 12.2) / .5)))))
             end_card(f, t - 12.4, L)
         return f.rgb()
     return 15.0, draw
@@ -177,7 +177,7 @@ def v_ring(L):
             put_device(f, dev, dev.face('06-games-library'), L.dx, L.dy + (1 - e) * H * .5 + out * H * .5, yaw=lerp(50, -8, e) + 6 * math.sin(t), pitch=3, alpha=e * (1 - out))
             L.caption(f, 'Search 30\ngames.', 'Board · Puzzle · Arcade · Party', win(t, 9.9, 12.5, .4))
         if t >= 12.4:
-            f.img.alpha_composite(Image.new('RGBA', (W, H), (40, 12, 70, int(255 * clamp((t - 12.4) / .5)))))
+            f.img.alpha_composite(Image.new('RGBA', (W, H), (3, 16, 32, int(255 * clamp((t - 12.4) / .5)))))
             end_card(f, t - 12.6, L)
         return f.rgb()
     return 15.0, draw
@@ -204,7 +204,7 @@ def a_ring():
 def v_crt(L):
     W, H = L.W, L.H
     dev = L.device(.54 if L.port else .78)
-    bg = gradient(W, H, [(0, (6, 2, 20)), (1, (22, 6, 48))])
+    bg = gradient(W, H, [(0, (2, 4, 8)), (1, (6, 24, 44))])
     m = min(W, H)
     scan = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     sd = ImageDraw.Draw(scan)
@@ -219,7 +219,7 @@ def v_crt(L):
         return im
 
     def hud(f, t):
-        f.text('1UP', W * .08, H * .045, m * .03, (255, 90, 160), 1, 'Mono', anchor='l')
+        f.text('1UP', W * .08, H * .045, m * .03, (125, 211, 252), 1, 'Mono', anchor='l')
         f.text(f'{min(99999, int(t * 4210)):06d}', W * .08, H * .045 + m * .04, m * .03, WHITE, 1, 'Mono', anchor='l')
         f.text('HI-SCORE', W / 2, H * .045, m * .03, (255, 220, 80), 1, 'Mono')
         f.text('099999', W / 2, H * .045 + m * .04, m * .03, WHITE, 1, 'Mono')
@@ -244,7 +244,7 @@ def v_crt(L):
         # INSERT COIN
         if t < 4.6:
             blink = 1.0 if int(t * 2.4) % 2 == 0 or t > 3.1 else .15
-            f.glow(W / 2, H * .45, int(m * .5), (255, 60, 160), .25 * blink)
+            f.glow(W / 2, H * .45, int(m * .5), (56, 189, 248), .25 * blink)
             f.text('INSERT COIN' if t < 3.2 else 'PLAYER 1\nREADY!', W / 2, H * .42, m * (.12 if L.port else .11), (255, 230, 90), blink if t < 3.2 else 1, 'Mono', spacing=.2,
                    scale=1 + (.05 * math.sin(t * 14) if t > 3.2 else 0))
             if t < 3.3:
@@ -275,7 +275,7 @@ def v_crt(L):
         if 9.0 <= t < 12.6:
             e = ease((t - 9.0) / .8)
             out = ease((t - 12.0) / .6)
-            f.glow(L.dx, L.dy, int(dev.h * .75), (255, 60, 160), .35 * e)
+            f.glow(L.dx, L.dy, int(dev.h * .75), (56, 189, 248), .35 * e)
             put_device(f, dev, dev.face_seq([(9.0, '10-play-star-siege'), (10.8, '12-play-connect-four')], t), L.dx, L.dy + (1 - e) * H * .5 + out * H * .5,
                        yaw=lerp(-70, 0, e) + 12 * math.sin(t * 1.3), pitch=3, alpha=e * (1 - out))
             L.caption(f, '30 GAMES\n1 BOX', 'PRESS START', win(t, 9.5, 12.4, .35), (255, 230, 90), (90, 230, 255))
@@ -283,8 +283,8 @@ def v_crt(L):
         f.img.alpha_composite(scan)
         f.img.alpha_composite(vig)
         if t >= 12.4:
-            f.img.alpha_composite(Image.new('RGBA', (W, H), (6, 2, 20, int(255 * clamp((t - 12.4) / .4)))))
-            end_card(f, t - 12.6, L, accent=(255, 60, 160))
+            f.img.alpha_composite(Image.new('RGBA', (W, H), (2, 4, 10, int(255 * clamp((t - 12.4) / .4)))))
+            end_card(f, t - 12.6, L, accent=(56, 189, 248))
             f.img.alpha_composite(scan)
         return f.rgb()
     return 15.0, draw
@@ -315,7 +315,7 @@ def v_tower(L):
     W, H = L.W, L.H
     dev = L.device(.50 if L.port else .74)
     m = min(W, H)
-    bg = gradient(W, H, [(0, (40, 14, 88)), (.5, (150, 40, 130)), (1, (255, 140, 90))])
+    bg = gradient(W, H, [(0, (2, 6, 14)), (.5, (7, 89, 133)), (1, (56, 189, 248))])
     s = m * .30
     cxm = W / 2 if L.port else W * .66
     base_y = H * (.78 if L.port else .78)
@@ -324,7 +324,7 @@ def v_tower(L):
     t0s = [1.0 + i * .78 for i in range(layers)]
     sk = random.Random(4)
     rest = [(.0)] + [sk.choice([0, 0, .06, -.08, 0, .05]) for _ in range(layers)]
-    cols = [mix((255, 90, 140), (90, 200, 255), i / layers) for i in range(layers)]
+    cols = [mix((14, 165, 233), (186, 230, 253), i / layers) for i in range(layers)]
     sk2 = random.Random(11)
     city = [(sk2.uniform(0, 1), sk2.uniform(.05, .22), sk2.uniform(.04, .09)) for _ in range(26)]
 
@@ -358,10 +358,10 @@ def v_tower(L):
         for k, (px, hh, ww) in enumerate(city):
             bx = px * W
             bh = hh * H * (1 + .0)
-            f.img.paste((26, 10, 60), (int(bx), int(H - bh + cam_s * .15), int(bx + ww * W), H))
+            f.img.paste((6, 26, 48), (int(bx), int(H - bh + cam_s * .15), int(bx + ww * W), H))
         # title
         f.text('STACK.\nTAP.\nCLIMB.' if not L.port else 'STACK. TAP. CLIMB.', W * .27 if not L.port else W / 2, H * (.45 if not L.port else .09), L.big * (1.5 if not L.port else .85), WHITE,
-               win(t, .3, 11.4, .5), 'Boogaloo', spacing=.05)
+               win(t, .3, 10.6, .5), 'Boogaloo', spacing=.05)
         tw = 1.0
         cur = 0
         for i in range(layers):
@@ -387,15 +387,15 @@ def v_tower(L):
                 u = (t - t0s[i]) / .8
                 px, py = iso(.5, .5, i * lh - cam_s + lh)
                 f.text('PERFECT!' if i % 3 != 2 else 'COMBO x2', px + s * .5, py - s * .25 - u * 60, m * .05, YEL, 1 - u, 'Boogaloo', scale=out_back(u * 3, 1.5))
-        f.text(f'{n_done:02d}', W * .93, H * .06, m * .09, WHITE, win(t, .5, 11.4, .3), 'Boogaloo', anchor='r')
-        f.text('HEIGHT', W * .93, H * .06 + m * .075, m * .025, MIST, win(t, .5, 11.4, .3), 'Rubik', anchor='r', spacing=.3)
+        f.text(f'{n_done:02d}', W * .93, H * .06, m * .09, WHITE, win(t, .5, 10.6, .3), 'Boogaloo', anchor='r')
+        f.text('HEIGHT', W * .93, H * .06 + m * .075, m * .025, MIST, win(t, .5, 10.6, .3), 'Rubik', anchor='r', spacing=.3)
         if 10.4 <= t < 13.2:
             e = ease((t - 10.4) / .8)
             out = ease((t - 12.6) / .6)
             put_device(f, dev, dev.face('04-home'), L.dx, L.dy + (1 - e) * H * .5 + out * H * .5, yaw=lerp(60, -10, e), pitch=3, alpha=e * (1 - out))
             L.caption(f, '+29 more\ngames.', 'All in one box.', win(t, 10.8, 13.0, .4))
         if t >= 12.9:
-            f.img.alpha_composite(Image.new('RGBA', (W, H), (60, 16, 100, int(255 * clamp((t - 12.9) / .5)))))
+            f.img.alpha_composite(Image.new('RGBA', (W, H), (3, 16, 32, int(255 * clamp((t - 12.9) / .5)))))
             end_card(f, t - 13.1, L)
         return f.rgb()
     return 15.5, draw
@@ -426,7 +426,7 @@ def v_c4(L):
     W, H = L.W, L.H
     dev = L.device(.46 if L.port else .74)
     m = min(W, H)
-    bg = gradient(W, H, [(0, (255, 170, 80)), (.55, (240, 70, 110)), (1, (100, 24, 120))])
+    bg = gradient(W, H, [(0, (56, 189, 248)), (.55, (3, 105, 161)), (1, (3, 8, 18))])
     cell = int(m * (.105 if L.port else .095))
     bw, bh = cell * 7 + cell, cell * 6 + cell
     moves = [(0, 0), (1, 1), (0, 1), (1, 2), (0, 3), (1, 2), (0, 2), (1, 3), (0, 4), (1, 3), (0, 3)]
@@ -501,7 +501,7 @@ def v_c4(L):
         py = lerp(py, H * (.30 if L.port else .5), e2)
         sc = lerp(1.0, .55 if L.port else .62, e2)
         f.shadow_ellipse(px, py + tl.height * sc * .48, tl.width * sc * .8, tl.height * sc * .07, .35 * ent)
-        f.over(tl, px, py + (1 - ent) * 60, ent, sc)
+        f.over(tl, px, py + (1 - ent) * 60, ent * (1 - ease((t - 9.3) / .6)), sc)
         f.text('DROP. BLOCK. WIN.', W / 2, H * (.09 if L.port else .1), L.big * .95, WHITE, win(t, .3, 9.0, .4), 'Boogaloo') if (L.port or True) else None
         if tw + .1 < t < 9.4:
             a = out_back((t - tw) / .4)
@@ -522,7 +522,7 @@ def v_c4(L):
                 f.text('Solo, same device\nor nearby.', W / 2, H * .83, L.big * .65, WHITE, win(t, 9.9, 12.8, .4), 'Boogaloo', spacing=.05) if False else None
             L.caption(f, 'Play vs AI\nor a friend.', 'Easy · Medium · Hard', win(t, 9.9, 12.8, .4)) if not L.port else f.text('Play vs AI or a friend.', W / 2, H * .88, L.big * .6, WHITE, win(t, 9.9, 12.8, .4), 'Boogaloo')
         if t >= 13.0:
-            f.img.alpha_composite(Image.new('RGBA', (W, H), (100, 24, 120, int(255 * clamp((t - 13.0) / .5)))))
+            f.img.alpha_composite(Image.new('RGBA', (W, H), (3, 16, 32, int(255 * clamp((t - 13.0) / .5)))))
             end_card(f, t - 13.2, L)
         return f.rgb()
     return 15.5, draw
