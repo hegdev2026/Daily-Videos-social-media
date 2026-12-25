@@ -14,27 +14,15 @@ device captures; don't edit the files by hand.
 
 | Folder | What |
 |---|---|
-| `google-play/` | Play Console art and text: icon, 2 feature graphics, 24 screenshots, listing, release notes |
 | `posts/landscape/`, `posts/portrait/` | 10 social posts in each shape (1920 × 1080 and 1080 × 1920) |
 | `videos/landscape/`, `videos/portrait/` | 10 video edits in each shape (1920 × 1080 and 1080 × 1920, 30 fps, game music) |
 | `PROJECT_CONTEXT.md` | Everything about the game for making new assets (read first) |
 | `captures/` | Real Pixel 9a captures the art is built from (phone 2424 × 1080, tablet mode 1728 × 1080, video clips 1920 × 856) |
 
-## Google Play (`google-play/`)
+## Google Play
 
-| File | Play Console › Main store listing |
-|---|---|
-| `icon-512.png` | App icon (512 × 512, 24-bit PNG, no alpha) |
-| `feature-graphic-1024x500.png` | Feature graphic: a little planet ringed by 10 different Pufis |
-| `feature-graphic-lineup-1024x500.png` | Alternative feature graphic: two islands of Pufis |
-| `screenshots/phone/` | Phone screenshots, 8 (1920 × 1080, JPEG) |
-| `screenshots/tablet-7/` | 7-inch tablet screenshots, 8 (1920 × 1200, JPEG) |
-| `screenshots/tablet-10/` | 10-inch tablet screenshots, 8 (2560 × 1600, JPEG) |
-| `listing.md` | App name, short and full description |
-| `release-notes.md` | "What's new", short version, changelog |
-
-Screenshots are landscape, like the game: a headline and a tilted 2.5D device holding a real
-capture, on a background in the captured world's colours, with a Pufi hopping out.
+The Play Console files (listing, release notes, icon, feature graphics, store screenshots) are
+kept in the game repo, not in this public repo.
 
 ## Posts (`posts/landscape/` 1920 × 1080, `posts/portrait/` 1080 × 1920)
 
@@ -78,8 +66,8 @@ The game repo expects this repo checked out next to it (`../Daily-Videos-social-
 
 ```sh
 python3 -m venv .venv-store && .venv-store/bin/pip install pillow numpy imageio-ffmpeg
-make icons                              # app icons + google-play/icon-512.png
-make store PY=.venv-store/bin/python    # Pufi renders, feature graphics, screenshots, posts, videos
+make icons                              # app icons + Play icon (game repo)
+make store PY=.venv-store/bin/python    # Pufi renders, posts, videos (+ Play art into the game repo)
 .venv-store/bin/python tool/store/make_videos.py portrait 04   # one video
 ```
 

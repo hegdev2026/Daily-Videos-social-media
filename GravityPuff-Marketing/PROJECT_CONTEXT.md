@@ -3,7 +3,8 @@
 Read this before making any marketing or store asset for Gravity Puff: posts, videos, ads,
 banners, store screenshots, trailers, press kits or copy. It holds everything you need to stay
 accurate and on-brand without opening the code. If something here disagrees with the app, the app
-wins. Check `../google-play/listing.md` for the current store text.
+wins. The Google Play listing, icon file and store screenshots are kept privately in the game
+repo, not here.
 
 ---
 
@@ -161,7 +162,7 @@ outline, a yellow #FFC93C under-shadow and a soft drop shadow. Headlines in mark
 treatment.
 
 **App icon:** the blue Pufi inside a white two-arrow "flip" ring, with a cyan crystal in the
-ring's gap, on the brand gradient. File: `../google-play/icon-512.png`. Do not alter it.
+ring's gap, on the brand gradient. Do not alter it (the icon file stays in the game repo).
 
 **Visual motifs:** floating 2.5D terrain blocks (top layer, soil front, wedge underneath), white
 gravity arrows, glowing diamond crystals, soft clouds on light backgrounds, stars and pink glows
@@ -196,7 +197,6 @@ source is a separate repo (Gravity-Puff); `../assets/` and `tool/` below are in 
 | `captures/phone/*.jpg` | 14 real phone captures, 2424 × 1080: home, gameplay in all 5 worlds, results "Perfect!", worlds list, level map, Pufi wardrobe, trophies |
 | `captures/tablet/*.jpg` | 8 real tablet captures, 1728 × 1080 (16:10) |
 | `captures/video/*.mp4` | Real gameplay recordings, 1920 × 856, 30 fps (see `README.md`) |
-| `google-play/` | Icon, 2 feature graphics, 24 screenshots, listing, release notes |
 | `posts/landscape`, `posts/portrait` | 10 + 10 social posts |
 | `videos/landscape`, `videos/portrait` | 10 + 10 video edits |
 | `assets/music/*.wav` (game repo) | The game's own music loops (menu, meadows) |
