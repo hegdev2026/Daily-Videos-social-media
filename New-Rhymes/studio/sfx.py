@@ -1,0 +1,87 @@
+"""Jungle sound effects synthesised from maths only, so there is nothing to licence."""
+import numpy as np
+
+SR = 48000
+
+
+def _env(n, attack=0.01, release=0.3):
+    a, r = min(int(attack * SR), n), min(int(release * SR), n)
+    e = np.ones(n)
+    e[:a] *= np.linspace(0, 1, a)
+    e[n - r:] *= np.linspace(1, 0, r)
+    return e
+
+
+def _smooth(x, width):
+    return np.convolve(x, np.ones(width) / width, mode="same")
+
+
+def stream(seconds, rng):
+    """Soft running water: band-limited noise with a slow ripple."""
+    n = int(seconds * SR)
+    noise = rng.standard_normal(n)
+    band = _smooth(noise, 6) - _smooth(noise, 60)
+    ripple = _smooth(rng.standard_normal(n // 1000 + 2), 5)
+    ripple = np.interp(np.arange(n), np.arange(len(ripple)) * 1000, ripple)
+    return band * (0.8 + 0.25 * ripple) * 0.05
+
+
+def chirp(rng):
+    notes = []
+    base = rng.uniform(2200, 3400)
+    for _ in range(rng.integers(2, 5)):
+        n = int(rng.uniform(0.06, 0.12) * SR)
+        f = np.linspace(base, base * rng.uniform(1.15, 1.5), n)
+        notes.append(np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(n, 0.01, 0.04))
+        notes.append(np.zeros(int(0.05 * SR)))
+    return np.concatenate(notes) * 0.06
+
+
+def rustle(rng):
+    n = int(rng.uniform(0.5, 0.9) * SR)
+    noise = rng.standard_normal(n)
+    grain = np.abs(_smooth(rng.standard_normal(n), 300)) * 12
+    return (noise - _smooth(noise, 12)) * grain * np.hanning(n) * 0.04
+
+
+def step(rng):
+    n = int(0.22 * SR)
+    t = np.arange(n) / SR
+    return np.sin(2 * np.pi * rng.uniform(75, 100) * t) * np.exp(-t * 22) * _env(n, 0.005, 0.05) * 0.16
+
+
+def plink(rng):
+    n = int(0.35 * SR)
+    t = np.arange(n) / SR
+    f = rng.uniform(700, 1100) * (1 + 1.2 * t)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 14) * 0.07
+
+
+def track(duration, cues, seed=7):
+    """Stereo (n, 2) bed. cues = [(start_seconds, shot_description)]."""
+    rng = np.random.default_rng(seed)
+    out = np.zeros((int(duration * SR), 2))
+
+    def put(sound, at, pan):
+        i = int(at * SR)
+        sound = sound[: max(0, len(out) - i)]
+        out[i:i + len(sound), 0] += sound * (1 - pan)
+        out[i:i + len(sound), 1] += sound * pan
+
+    water = stream(duration, rng)
+    out[:, 0] += water
+    out[:, 1] += np.roll(water, SR // 3)
+    for at, desc in cues:
+        d = desc.lower()
+        put(rustle(rng), at + 0.2, rng.uniform(0.3, 0.7))
+        if any(w in d for w in ("toucan", "parrot", "establishing", "wide view")):
+            put(chirp(rng), at + 1.0, rng.uniform(0.2, 0.8))
+            put(chirp(rng), at + 2.7, rng.uniform(0.2, 0.8))
+        if any(w in d for w in ("walking", "tapping", "padding", "parade", "trotting", "hopping", "leap")):
+            for k in range(6):
+                put(step(rng), at + 1.0 + k * 60 / 108, 0.5)
+        if "stream" in d:
+            put(plink(rng), at + 1.6, rng.uniform(0.3, 0.7))
+            put(plink(rng), at + 2.4, rng.uniform(0.3, 0.7))
+    fade = _env(len(out), 1.0, 3.0)
+    return out * fade[:, None]
