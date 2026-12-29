@@ -1,4 +1,4 @@
-"""Cut the 5:00 video: upscale stills, move the camera, mix song + effects, make the thumbnail.
+"""Cut the video: upscale stills, move the camera, mix song + effects, make the thumbnail.
 
 Usage: python assemble.py specs/01.json work/01/music/take_1101.wav
 Animated clips (animate.py, then smooth.py) in work/<n>/smooth replace the matching still.
@@ -17,7 +17,7 @@ import sfx
 
 ROOT = Path(__file__).resolve().parent.parent
 STUDIO = Path.home() / "new-rhymes-studio"
-FPS, W, H, DURATION, FADE = 30, 1920, 1080, 300, 0.6
+FPS, W, H, FADE = 30, 1920, 1080, 0.6
 MAX_BYTES = 95 * 10**6
 UPSCALER = STUDIO / "weights" / "RealESRGAN_x2plus.pth"
 FONT = STUDIO / "weights" / "Fredoka.ttf"
@@ -103,7 +103,7 @@ class Shot:
 
 def timeline(spec):
     """[(shot number, start seconds)] following the sung sections, cuts snapped to the beat."""
-    beat = 60 / spec["music"]["bpm"]
+    beat, DURATION = 60 / spec["music"]["bpm"], spec["music"]["duration"]
     sections = spec.get("sections") or [[DURATION, list(range(len(spec["shots"])))]]
     out, begin = [], 0
     for end, shots in sections:
@@ -114,6 +114,7 @@ def timeline(spec):
 
 
 def render(spec, stills, clips, audio, out, kbps):
+    DURATION = spec["music"]["duration"]
     order = [shot for shot, _ in timeline(spec)]
     starts = [start for _, start in timeline(spec)] + [DURATION]
     n = len(order)
@@ -144,9 +145,11 @@ def render(spec, stills, clips, audio, out, kbps):
 def mix(spec, song_path, out_dir):
     song, sr = sf.read(song_path, always_2d=True)
     assert sr == sfx.SR, f"expected 48 kHz, got {sr}"
+    DURATION = spec["music"]["duration"]
     n = DURATION * sr
     song = np.pad(song[:n], ((0, max(0, n - len(song))), (0, 0)))
-    fx = sfx.track(DURATION, [(start, spec["shots"][shot][1]) for shot, start in timeline(spec)])
+    fx = sfx.track(DURATION, [(start, spec["shots"][shot][1]) for shot, start in timeline(spec)],
+                   kind=spec.get("sfx", "jungle"))
     total = song * 0.95 + fx * 0.6
     total /= max(1.0, np.abs(total).max() / 0.97)
     sf.write(out_dir / "mix.wav", total, sr)
@@ -154,7 +157,7 @@ def mix(spec, song_path, out_dir):
     return out_dir / "mix.wav"
 
 
-def thumbnail(title, art, out, text_bottom):
+def thumbnail(title, art, out, text_bottom, outline="#14361F"):
     """Title in the sky: every letter stays above text_bottom, clear of the animals' faces."""
     img = Image.open(art).convert("RGB").resize((1280, 720), Image.LANCZOS)
     draw = ImageDraw.Draw(img)
@@ -179,13 +182,13 @@ def thumbnail(title, art, out, text_bottom):
         x = 640 - draw.textlength(title, font=font) / 2
         done = ""
         # first words yellow, last word white; drawn whole first so the outline never cuts a letter
-        draw.text((x, 20), title, font=font, fill=colours[0], stroke_width=12, stroke_fill="#14361F")
+        draw.text((x, 20), title, font=font, fill=colours[0], stroke_width=12, stroke_fill=outline)
         done = " ".join(words[:-1]) + " "
         draw.text((x + draw.textlength(done, font=font), 20), words[-1], font=font, fill=colours[1])
     else:
         for k, (line, colour) in enumerate(zip(lines, colours)):
             draw.text((640, 20 + k * size * 0.92), line, font=font, fill=colour, anchor="ma",
-                      stroke_width=12, stroke_fill="#14361F")
+                      stroke_width=12, stroke_fill=outline)
     img.save(out, quality=92)
 
 
@@ -203,8 +206,13 @@ def main():
     (ROOT / "videos").mkdir(exist_ok=True)
     (ROOT / "thumbnails").mkdir(exist_ok=True)
 
+    order = [shot for shot, _ in timeline(spec)]
+    assert len(order) == len(set(order)), "a scene is used more than once"
+    missing = [shot for shot in order if not (clips / f"shot_{shot:02d}.mp4").exists()]
+    assert not missing, f"scenes without animation (no still pictures allowed): {missing}"
     upscale_all(work / "images", hi)
-    thumbnail(title, hi / "thumb.png", ROOT / "thumbnails" / f"{title}_thumbnail.jpg", spec.get("thumbnail_text_bottom", 170))
+    thumbnail(title, hi / "thumb.png", ROOT / "thumbnails" / f"{title}_thumbnail.jpg", spec.get("thumbnail_text_bottom", 170),
+              spec.get("thumbnail_outline", "#14361F"))
 
     audio = mix(spec, a.song, tmp)
     for kbps in (2200, 1800, 1400):

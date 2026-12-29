@@ -1,4 +1,4 @@
-"""Jungle sound effects synthesised from maths only, so there is nothing to licence."""
+"""Jungle and ocean sound effects synthesised from maths only, so there is nothing to licence."""
 import numpy as np
 
 SR = 48000
@@ -57,7 +57,24 @@ def plink(rng):
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 14) * 0.07
 
 
-def track(duration, cues, seed=7):
+def bubbles(rng):
+    """A short run of rising blips."""
+    out = np.zeros(int(0.9 * SR))
+    for _ in range(rng.integers(4, 9)):
+        n = int(rng.uniform(0.04, 0.09) * SR)
+        f = np.linspace(1.0, rng.uniform(1.5, 2.2), n) * rng.uniform(350, 900)
+        i = int(rng.uniform(0, 0.8) * SR)
+        out[i:i + n] += np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(n, 0.005, 0.03) * 0.05
+    return out
+
+
+def whoosh(rng):
+    n = int(rng.uniform(0.7, 1.1) * SR)
+    noise = rng.standard_normal(n)
+    return (_smooth(noise, 24) - _smooth(noise, 200)) * np.hanning(n) ** 2 * 0.22
+
+
+def track(duration, cues, seed=7, kind="jungle"):
     """Stereo (n, 2) bed. cues = [(start_seconds, shot_description)]."""
     rng = np.random.default_rng(seed)
     out = np.zeros((int(duration * SR), 2))
@@ -69,10 +86,19 @@ def track(duration, cues, seed=7):
         out[i:i + len(sound), 1] += sound * pan
 
     water = stream(duration, rng)
+    if kind == "ocean":
+        water = _smooth(water, 40) * 0.8
     out[:, 0] += water
     out[:, 1] += np.roll(water, SR // 3)
     for at, desc in cues:
         d = desc.lower()
+        if kind == "ocean":
+            put(bubbles(rng), at + 0.4, rng.uniform(0.3, 0.7))
+            if any(w in d for w in ("swim", "leap", "curving", "racing", "dancing", "party")):
+                put(whoosh(rng), at + 1.6, rng.uniform(0.3, 0.7))
+            if any(w in d for w in ("bubble", "tapping", "pop")):
+                put(bubbles(rng), at + 2.4, rng.uniform(0.3, 0.7))
+            continue
         put(rustle(rng), at + 0.2, rng.uniform(0.3, 0.7))
         if any(w in d for w in ("toucan", "parrot", "establishing", "wide view")):
             put(chirp(rng), at + 1.0, rng.uniform(0.2, 0.8))

@@ -78,8 +78,10 @@ def main():
     embeds = {}
     with torch.no_grad():
         for i in todo:
-            prompt = (spec["motion"][str(i)] + " Gentle natural movement, steady camera, flat even lighting that "
-                      "never changes, same colours and brightness as the first frame, leaves and water moving slightly.")
+            prompt = (spec["motion"][str(i)] + " " + (spec.get("scenery_style") if not spec["shots"][i][0] and "scenery_style" in spec
+                      else spec.get("motion_style",
+                      "Gentle natural movement, steady camera, flat even lighting that never changes, "
+                      "same colours and brightness as the first frame, leaves and water moving slightly.")))
             pos, neg = pipe.encode_prompt(prompt, NEGATIVE, do_classifier_free_guidance=not a.fast, device="cuda")
             embeds[i] = (pos.cpu(), None if neg is None else neg.cpu())
     del pipe, enc
@@ -108,7 +110,7 @@ def main():
         pos, neg = embeds[i]
         frames = pipe(image=image, prompt_embeds=pos.cuda(), negative_prompt_embeds=None if neg is None else neg.cuda(),
                       width=SIZE[0], height=SIZE[1], num_frames=FRAMES, num_inference_steps=3 if a.fast else STEPS,
-                      guidance_scale=1.0 if a.fast else 5.0, generator=torch.Generator("cpu").manual_seed(spec["seed"] + i)).frames[0]
+                      guidance_scale=1.0 if a.fast else 5.0, generator=torch.Generator("cpu").manual_seed(spec["seed"] + i + 1000 * spec.get("clip_seed", {}).get(str(i), 0))).frames[0]
         frames = match_colour(frames, image)
         export_to_video(frames, str(clips / f"shot_{i:02d}.mp4"), fps=24, quality=9)
         print(f"clip {i} {time.time() - t:.0f}s", flush=True)

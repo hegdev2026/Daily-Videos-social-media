@@ -24,7 +24,7 @@ def jobs(spec):
     out, seed = [], spec["seed"]
     for i, (name, desc) in enumerate(spec["characters"].items()):
         prompt = (f"Full body character portrait of {desc}. Three-quarter view, the whole animal visible, "
-                  f"plain soft neutral background. {spec['style'].split(',')[0]}, soft even light, sharp detail.")
+                  f"{spec.get('ref_background', 'plain soft neutral background')}. {spec['style'].split(',')[0]}, soft even light, sharp detail.")
         out.append((f"ref_{name}", prompt, [], (1024, 1024), seed + i))
     scenes = [(f"shot_{i:02d}", c, d) for i, (c, d) in enumerate(spec["shots"])]
     scenes.append(("thumb", *spec["thumbnail"]))

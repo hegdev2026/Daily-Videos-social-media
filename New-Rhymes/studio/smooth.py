@@ -11,7 +11,7 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from assemble import DURATION, FADE, FPS, STUDIO, UPSCALER, timeline
+from assemble import FADE, FPS, STUDIO, UPSCALER, timeline
 
 
 def writer(path, w, h, fps):
@@ -56,7 +56,7 @@ def main():
     from spandrel import ModelLoader
     model = ModelLoader().load_from_file(UPSCALER).cuda().eval().half()
 
-    cuts = timeline(spec) + [(None, DURATION)]
+    cuts = timeline(spec) + [(None, spec["music"]["duration"])]
     longest = {}  # a scene reused later gets one clip, long enough for its longest slot
     for (shot, start), (_, end) in zip(cuts, cuts[1:]):
         longest[shot] = max(longest.get(shot, 0), end - start + FADE)

@@ -1,6 +1,6 @@
 # New Rhymes
 
-Original 5-minute nursery rhyme videos (1920x1080), each under 100 MB.
+Original nursery rhyme videos (1920x1080), each under 100 MB.
 
 | Folder | Contents |
 |---|---|
