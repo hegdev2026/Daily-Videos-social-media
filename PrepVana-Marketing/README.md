@@ -25,7 +25,7 @@ subjects. Ten minutes a day. **Try it free on the web: https://getprepvana-app.v
 | 05_learn_by_quiz | Answer explanations | Right or wrong, you find out why. |
 | 06_govt_exams | Government-job exam prep | Preparing for a govt job? Practise a little daily. (Independent study app, not a government app.) |
 | 07_school | Class 9 to 12 | Short lessons and quizzes for Class 9 to 12. |
-| 08_streaks | Streak | A little every day adds up. How long is your streak? 🔥 |
+| 08_streaks | Streak and badges | A little every day adds up. How long is your streak? 🔥 |
 | 09_eight_languages | Languages | The app's screens come in 8 languages. No account needed. |
 | 10_which_one | Poll | What are you preparing for? A, B, C or D? 👇 |
 

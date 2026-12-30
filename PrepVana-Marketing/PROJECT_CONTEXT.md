@@ -18,9 +18,9 @@ a quiz after each chapter, a daily challenge and streaks.
 - Interviews, placements, government-job exam preparation and school subjects (Class 9 to 12)
 - Daily challenge: 7 questions, the same set for everyone that day
 - Answers are explained; mistakes can be reviewed
-- Streaks and progress tracking
+- Streaks and progress tracking, 12 achievement badges and study-themed avatars
 - App screens in 8 languages: English, Kannada, Malayalam, Telugu, Tamil, Marathi, Gujarati,
-  Punjabi. Lesson content is English, with Kannada for some of it
+  Punjabi. Lessons, questions and model papers are in English, as in exams and interviews
 - Free, no account needed. The app can show ads, never between a question and its answer
 
 ## Do not claim
