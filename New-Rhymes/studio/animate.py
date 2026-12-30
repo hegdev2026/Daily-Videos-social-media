@@ -110,7 +110,9 @@ def main():
         # full precision, streamed block by block, which leaves the card free for a 5 s clip
         pipe.scheduler = ThreeStep()
         pipe.transformer.enable_group_offload(onload_device=torch.device("cuda"), offload_type="block_level",
-                                              num_blocks_per_group=1)
+                                              num_blocks_per_group=1,
+                                              # keep the weights on disk, not in RAM: 32 GB ran out with editors open
+                                              offload_to_disk_path=str(WORK.parent / "offload"))
         pipe.vae.to("cuda")
     else:
         pipe.enable_model_cpu_offload()

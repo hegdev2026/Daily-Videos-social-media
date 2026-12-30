@@ -81,6 +81,25 @@ def bell(rng):
     return (np.sin(2 * np.pi * f * t) + 0.4 * np.sin(2 * np.pi * 2.76 * f * t)) * np.exp(-t * 9) * _env(n, 0.003, 0.1) * 0.025
 
 
+def cluck(rng):
+    """A few short falling blips, like a hen."""
+    notes = []
+    for _ in range(rng.integers(2, 4)):
+        n = int(rng.uniform(0.05, 0.08) * SR)
+        f = np.linspace(rng.uniform(600, 800), rng.uniform(350, 450), n)
+        phase = 2 * np.pi * np.cumsum(f) / SR
+        notes += [(np.sin(phase) + 0.5 * np.sin(2 * phase)) * _env(n, 0.005, 0.03), np.zeros(int(0.09 * SR))]
+    return np.concatenate(notes) * 0.05
+
+
+def creak(rng):
+    """A slow wooden door creak."""
+    n = int(0.9 * SR)
+    f = np.linspace(rng.uniform(90, 110), rng.uniform(150, 180), n)
+    saw = (np.cumsum(f) / SR) % 1 - 0.5
+    return (saw - _smooth(saw, 20)) * np.hanning(n) * 0.08
+
+
 def track(duration, cues, seed=7, kind="jungle"):
     """Stereo (n, 2) bed. cues = [(start_seconds, shot_description)]."""
     rng = np.random.default_rng(seed)
@@ -97,10 +116,25 @@ def track(duration, cues, seed=7, kind="jungle"):
         water = _smooth(water, 90) * 1.2
     if kind == "ocean":
         water = _smooth(water, 40) * 0.8
+    if kind == "farm":  # no water bed
+        water = water * 0
     out[:, 0] += water
     out[:, 1] += np.roll(water, SR // 3)
     for at, desc in cues:
         d = desc.lower()
+        if kind == "farm":
+            put(rustle(rng), at + 0.2, rng.uniform(0.3, 0.7))
+            if any(w in d for w in ("establishing", "wide view", "garden", "sunrise")):
+                put(chirp(rng), at + 1.0, rng.uniform(0.2, 0.8))
+                put(chirp(rng), at + 2.7, rng.uniform(0.2, 0.8))
+            if "barn" in d and "asleep" in d:
+                put(creak(rng), at + 0.5, 0.5)
+            if any(w in d for w in ("rooster", "duckling")):
+                put(cluck(rng), at + 1.8, rng.uniform(0.3, 0.7))
+            if any(w in d for w in ("walking", "trotting", "springing", "strutting")):
+                for k in range(6):
+                    put(step(rng), at + 0.8 + k * 60 / 104, 0.5)
+            continue
         if kind == "snow":
             put(rustle(rng), at + 0.3, rng.uniform(0.3, 0.7))
             for k in range(3):
