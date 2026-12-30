@@ -74,6 +74,13 @@ def whoosh(rng):
     return (_smooth(noise, 24) - _smooth(noise, 200)) * np.hanning(n) ** 2 * 0.22
 
 
+def bell(rng):
+    n = int(0.6 * SR)
+    t = np.arange(n) / SR
+    f = rng.choice([1568, 1760, 2093, 2349])
+    return (np.sin(2 * np.pi * f * t) + 0.4 * np.sin(2 * np.pi * 2.76 * f * t)) * np.exp(-t * 9) * _env(n, 0.003, 0.1) * 0.025
+
+
 def track(duration, cues, seed=7, kind="jungle"):
     """Stereo (n, 2) bed. cues = [(start_seconds, shot_description)]."""
     rng = np.random.default_rng(seed)
@@ -86,12 +93,22 @@ def track(duration, cues, seed=7, kind="jungle"):
         out[i:i + len(sound), 1] += sound * pan
 
     water = stream(duration, rng)
+    if kind == "snow":  # soft wind
+        water = _smooth(water, 90) * 1.2
     if kind == "ocean":
         water = _smooth(water, 40) * 0.8
     out[:, 0] += water
     out[:, 1] += np.roll(water, SR // 3)
     for at, desc in cues:
         d = desc.lower()
+        if kind == "snow":
+            put(rustle(rng), at + 0.3, rng.uniform(0.3, 0.7))
+            for k in range(3):
+                put(bell(rng), at + 0.6 + k * 1.2, rng.uniform(0.2, 0.8))
+            if any(w in d for w in ("walking", "trotting", "waddle", "running", "leading", "dancing")):
+                for k in range(6):
+                    put(step(rng), at + 0.8 + k * 60 / 112, 0.5)
+            continue
         if kind == "ocean":
             put(bubbles(rng), at + 0.4, rng.uniform(0.3, 0.7))
             if any(w in d for w in ("swim", "leap", "curving", "racing", "dancing", "party")):

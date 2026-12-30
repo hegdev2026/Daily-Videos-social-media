@@ -54,6 +54,15 @@ def match_colour(frames, image):
     return out
 
 
+def match_levels(frames, image):
+    """Give every frame the still's full tonal range (blacks to whites), channel by channel."""
+    q = np.linspace(0, 100, 101)
+    ref = np.percentile(np.asarray(image, np.float32).reshape(-1, 3), q, axis=0)
+    first = np.percentile(frames[0].reshape(-1, 3) * 255, q, axis=0)  # one curve per clip, so no flicker
+    return [np.stack([np.interp(f[..., c] * 255, first[:, c], ref[:, c]) / 255 for c in range(3)], -1).astype(np.float32)
+            for f in frames]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("spec")
@@ -65,6 +74,7 @@ def main():
     work = WORK / Path(a.spec).stem
     clips = work / a.out
     clips.mkdir(exist_ok=True)
+    size = tuple(spec.get("size", SIZE))
     todo = [i for i in a.shots if not (clips / f"shot_{i:02d}.mp4").exists()]
     if not todo:
         return
@@ -91,7 +101,8 @@ def main():
     transformer = WanTransformer3DModel.from_pretrained(
         FAST_MODEL if a.fast else MODEL, subfolder="transformer", torch_dtype=torch.bfloat16,
         quantization_config=None if a.fast else BitsAndBytesConfig(**nf4))
-    vae = AutoencoderKLWan.from_pretrained(MODEL, subfolder="vae", torch_dtype=torch.float32)
+    vae = AutoencoderKLWan.from_pretrained(MODEL, subfolder="vae",
+                                    torch_dtype=torch.bfloat16 if "size" in spec else torch.float32)
     pipe = WanImageToVideoPipeline.from_pretrained(MODEL, transformer=transformer, vae=vae, text_encoder=None,
                                                    tokenizer=None, torch_dtype=torch.bfloat16)
     pipe.vae.enable_tiling()
@@ -106,12 +117,12 @@ def main():
 
     for i in todo:
         t = time.time()
-        image = Image.open(work / "images" / f"shot_{i:02d}.png").convert("RGB").resize(SIZE, Image.LANCZOS)
+        image = Image.open(work / "images" / f"shot_{i:02d}.png").convert("RGB").resize(size, Image.LANCZOS)
         pos, neg = embeds[i]
         frames = pipe(image=image, prompt_embeds=pos.cuda(), negative_prompt_embeds=None if neg is None else neg.cuda(),
-                      width=SIZE[0], height=SIZE[1], num_frames=FRAMES, num_inference_steps=3 if a.fast else STEPS,
+                      width=size[0], height=size[1], num_frames=FRAMES, num_inference_steps=3 if a.fast else STEPS,
                       guidance_scale=1.0 if a.fast else 5.0, generator=torch.Generator("cpu").manual_seed(spec["seed"] + i + 1000 * spec.get("clip_seed", {}).get(str(i), 0))).frames[0]
-        frames = match_colour(frames, image)
+        frames = (match_levels if "size" in spec else match_colour)(frames, image)
         export_to_video(frames, str(clips / f"shot_{i:02d}.mp4"), fps=24, quality=9)
         print(f"clip {i} {time.time() - t:.0f}s", flush=True)
 

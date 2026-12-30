@@ -1,0 +1,233 @@
+{
+ "title": "Penguin Waddle Snow Day",
+ "seed": 1303,
+ "music": {
+  "caption": "cheerful original children's winter swing pop, pizzicato strings, glockenspiel, brushed drums, upright bass, sleigh bells, warm clear female lead vocal with small kids choir on the chorus, preschool nursery song, bright, bouncy and danceable, clean mix, short intro, no long instrumental breaks, very clear diction",
+  "bpm": 112,
+  "duration": 135,
+  "take": "plan_1305.wav"
+ },
+ "lyrics": [
+  [
+   "intro",
+   ""
+  ],
+  [
+   "verse",
+   "Little Penguin wants to sway\nFor the Snowflake Festival day\nTiny feet that slip and slide\nWho will dance right by my side"
+  ],
+  [
+   "chorus",
+   "Waddle left, waddle right\nSnowflakes dancing soft and bright\nFlap flap, slide with me\nWinter friends as happy as can be"
+  ],
+  [
+   "verse",
+   "Seal Pup shows a belly glide\nWhoosh, whoosh, from side to side\nClap your flippers, one two three\nSlide along and dance with me"
+  ],
+  [
+   "verse",
+   "Arctic Fox goes trot, trot, trot\nRound and round a snowy spot\nSwish your tail and hop up high\nSnowflakes twirling in the sky"
+  ],
+  [
+   "chorus",
+   "Waddle left, waddle right\nSnowflakes dancing soft and bright\nFlap flap, slide with me\nWinter friends as happy as can be"
+  ],
+  [
+   "bridge",
+   "Snowy Owl says, take it slow\nTurn your head and spread them so\nStep by step, you will see\nEvery friend can dance with me"
+  ],
+  [
+   "chorus",
+   "Waddle left, waddle right\nSnowflakes dancing soft and bright\nFlap flap, slide with me\nWinter friends as happy as can be"
+  ],
+  [
+   "outro",
+   "Waddle left, waddle right\nSnowflake friends, goodnight, goodnight"
+  ]
+ ],
+ "style": "photorealistic polished 3D animated film still, sparkling snowy polar village, pastel igloos, aurora ribbons, softly falling snow, bright clear daylight, sharp focus, gentle and child friendly",
+ "closeup_style": "photorealistic polished 3D animated film still, bright soft polar light, softly blurred snowy village background, falling snowflakes, sharp detail on the subject, gentle and child friendly",
+ "ref_background": "on clean snow in a soft polar landscape, nothing else in the picture, lifelike natural textures like a nature documentary",
+ "characters": {
+  "penguin": "a real young emperor penguin chick, dense soft grey down, pale belly, dark head with white face patches, small black beak, short flippers, webbed feet",
+  "seal": "a real young harp seal pup lying on its belly, fluffy white coat, large dark eyes, long whiskers, short front flippers",
+  "fox": "a real young arctic fox, thick white winter coat, small rounded ears, dark nose, narrow muzzle, furry paws, full bushy tail, standing on four legs",
+  "owl": "a real snowy owl, white plumage with small dark flecks, round head, yellow eyes, small hooked beak, feathered legs"
+ },
+ "motion_style": "Lively playful dancing with big clear movements, smooth camera, the soft glowing aurora and the lighting and colours stay exactly as in the first frame, snow falling gently.",
+ "scenery_style": "Empty quiet scenery that stays the same, only snow falling softly and the aurora rippling, same colours and brightness as the first frame.",
+ "shots": [
+  [
+   "",
+   "wide establishing view of a sparkling snowy village with pastel igloos, aurora ribbons, snowy hills, a frozen pond and falling snow, empty scenery"
+  ],
+  [
+   "penguin",
+   "the penguin chick walking out of a pastel igloo, medium shot"
+  ],
+  [
+   "penguin",
+   "close-up of the penguin chick's face, curious bright eyes, snowflakes falling"
+  ],
+  [
+   "penguin",
+   "the penguin chick standing on the frozen pond, flippers out to balance"
+  ],
+  [
+   "penguin",
+   "the penguin chick looking up at colourful snowflake lanterns hanging between igloos"
+  ],
+  [
+   "penguin,seal",
+   "exactly two animals on the snow, wide shot: on the left a small grey penguin chick standing upright on two feet with a black beak, on the right a white seal pup lying flat on its belly"
+  ],
+  [
+   "seal",
+   "one single white seal pup gliding on its belly across the frozen pond, side view, only one animal in the picture"
+  ],
+  [
+   "seal",
+   "close-up of the seal pup's face with long whiskers"
+  ],
+  [
+   "seal",
+   "the seal pup on a soft snow mound, front flippers raised"
+  ],
+  [
+   "seal,penguin",
+   "the penguin chick and the seal pup side by side on the ice, both seen from the side"
+  ],
+  [
+   "penguin",
+   "the penguin chick belly sliding down a gentle snowy slope"
+  ],
+  [
+   "fox",
+   "the arctic fox trotting across the snow past pastel igloos, side view"
+  ],
+  [
+   "fox",
+   "close-up of the arctic fox's face, friendly eyes, snowflakes on its fur"
+  ],
+  [
+   "fox",
+   "the arctic fox in a playful bow with its tail raised high"
+  ],
+  [
+   "fox",
+   "one single arctic fox alone circling on the snow beside a glowing lantern, only one animal in the picture"
+  ],
+  [
+   "fox,penguin",
+   "the arctic fox and the penguin chick facing each other on the snow, wide shot"
+  ],
+  [
+   "fox,seal",
+   "the arctic fox and the seal pup touching noses on the snow"
+  ],
+  [
+   "owl",
+   "the snowy owl perched on top of a pastel igloo, aurora behind"
+  ],
+  [
+   "owl",
+   "close-up of one single snowy owl, its round face and yellow eyes, only one bird in the picture"
+  ],
+  [
+   "owl",
+   "the snowy owl flying low over the frozen pond with wings wide"
+  ],
+  [
+   "owl,penguin",
+   "the snowy owl perched on a snowy post above the penguin chick"
+  ],
+  [
+   "penguin",
+   "one single penguin chick alone dancing proudly under strings of glowing lanterns, only one animal in the picture"
+  ],
+  [
+   "penguin,seal",
+   "the penguin chick and the seal pup under falling snowflakes, the pup lying on the left and the chick standing on the right"
+  ],
+  [
+   "fox,owl",
+   "the snowy owl flying above the running arctic fox, wide shot"
+  ],
+  [
+   "penguin,fox",
+   "the penguin chick leading the arctic fox along a snowy path between igloos, side view"
+  ],
+  [
+   "penguin,seal,fox,owl",
+   "wide shot with large gaps: one penguin chick standing on the left, one white seal pup lying in the middle, one white arctic fox standing on the right, one snowy owl flying high above"
+  ],
+  [
+   "",
+   "festival square of pastel igloos with glowing lanterns and swirling snowflakes under a bright aurora, empty scenery"
+  ],
+  [
+   "penguin",
+   "the penguin chick spinning with flippers wide under a shining aurora"
+  ],
+  [
+   "penguin,seal,fox",
+   "wide shot side view, three animals in a line with large gaps: one penguin chick on the left, one white arctic fox in the middle, one white seal pup lying on the right"
+  ],
+  [
+   "penguin,seal,fox,owl",
+   "wide shot group portrait: a snowy owl on a wooden post at the left, then a small grey penguin chick, then a white seal pup, then a white arctic fox sitting at the right, four animals in total"
+  ],
+  [
+   "",
+   "wide view of the snowy village at night with glowing igloo windows, aurora and gently falling snow, empty scenery"
+  ]
+ ],
+ "motion": {
+  "0": "The camera glides slowly forward toward the igloos.",
+  "1": "The small fluffy grey downy penguin chick steps out and waddles toward the camera, rocking from side to side.",
+  "2": "The small fluffy grey downy penguin chick bobs its head to a beat and looks left and right.",
+  "3": "The small fluffy grey downy penguin chick slides and wobbles on the ice, spinning around once.",
+  "4": "The small fluffy grey downy penguin chick hops up and down with flippers raised.",
+  "5": "The white fluffy seal pup with large dark eyes slides on its belly toward the small fluffy grey downy penguin chick, which flaps its flippers.",
+  "6": "The white fluffy seal pup with large dark eyes slides fast across the ice in a curve, snow spraying.",
+  "7": "The white fluffy seal pup with large dark eyes nods its head up and down and blinks happily.",
+  "8": "The white fluffy seal pup with large dark eyes claps its front flippers quickly and wiggles its body.",
+  "9": "The white fluffy seal pup with large dark eyes rolls over while the small fluffy grey downy penguin chick waddles in a circle around it.",
+  "10": "The small fluffy grey downy penguin chick slides down the slope on its belly, snow flying, camera follows.",
+  "11": "The white arctic fox with a bushy tail trots briskly across the picture, tail swishing.",
+  "12": "The white arctic fox with a bushy tail tilts its head one way then the other and sniffs.",
+  "13": "The white arctic fox with a bushy tail bows low then leaps into the air and lands softly.",
+  "14": "The white arctic fox with a bushy tail chases its own tail in a full circle.",
+  "15": "The white arctic fox with a bushy tail hops side to side while the small fluffy grey downy penguin chick waddles side to side with it.",
+  "16": "The white arctic fox with a bushy tail and the white fluffy seal pup with large dark eyes bump noses, then both wiggle and bounce.",
+  "17": "The white snowy owl with yellow eyes turns its head widely and spreads both wings.",
+  "18": "The white snowy owl with yellow eyes turns its head from side to side and blinks.",
+  "19": "The white snowy owl with yellow eyes flaps its broad wings and flies toward the camera.",
+  "20": "The white snowy owl with yellow eyes raises its wings and the small fluffy grey downy penguin chick copies by raising its flippers.",
+  "21": "The small fluffy grey downy penguin chick waddles strongly from side to side, flapping both flippers, camera follows.",
+  "22": "The small fluffy grey downy penguin chick waddles and the white fluffy seal pup with large dark eyes rocks from side to side in time.",
+  "23": "The white arctic fox with a bushy tail runs forward while the white snowy owl with yellow eyes flies overhead.",
+  "24": "The small fluffy grey downy penguin chick waddles along the path and the white arctic fox with a bushy tail trots behind.",
+  "25": "The four-legged white arctic fox keeps its furry face, black nose and pointed ears and stays on all four paws, swishing its bushy tail. The small fluffy grey downy penguin chick and the white seal pup rock and bounce while the snowy owl flaps high above.",
+  "26": "The camera rises slowly over the festival square while the aurora ripples.",
+  "27": "The small fluffy grey downy penguin chick spins all the way round and flaps its flippers.",
+  "28": "The small fluffy grey downy penguin chick leads, the white arctic fox with a bushy tail hops and the white fluffy seal pup with large dark eyes slides along behind, camera tracks sideways.",
+  "29": "The four-legged white arctic fox keeps its furry face, black nose and pointed ears and stays on all four paws. Every animal stays in its place and keeps its own face: the fox, the seal pup, the small grey penguin chick and the snowy owl bob their heads gently and happily.",
+  "30": "The camera pulls slowly back from the village."
+ },
+ "thumbnail": [
+  "penguin,seal,fox",
+  "cheerful portrait of exactly three animals side by side with clear gaps between them, penguin chick, seal pup and arctic fox looking at the camera, in the lower two thirds with open sky above them"
+ ],
+ "thumbnail_text_bottom": 170,
+ "thumbnail_outline": "#1F2A63",
+ "sfx": "snow",
+ "size": [
+  1024,
+  576
+ ],
+ "clip_seed": {
+  "25": 1,
+  "29": 1
+ }
+}
