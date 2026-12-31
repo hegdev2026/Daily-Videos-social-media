@@ -48,7 +48,7 @@ def main():
     for take in range(a.first, a.first + a.takes):
         seed, t = spec["seed"] + take, time.time()
         params = GenerationParams(caption=m["caption"], lyrics=lyrics, vocal_language="en", bpm=m["bpm"],
-                                  timesignature="4", duration=m["duration"], inference_steps=8, shift=3.0,
+                                  timesignature=m.get("timesignature", "4"), duration=m["duration"], inference_steps=8, shift=3.0,
                                   seed=seed, thinking=a.plan, use_cot_metas=False, use_cot_caption=False,
                                   use_cot_language=False, fade_out_duration=3.0)
         config = GenerationConfig(batch_size=1, use_random_seed=False, seeds=[seed], audio_format="wav")

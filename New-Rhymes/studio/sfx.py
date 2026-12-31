@@ -92,6 +92,14 @@ def cluck(rng):
     return np.concatenate(notes) * 0.05
 
 
+def beep(rng):
+    """Two soft radio beeps."""
+    n = int(0.12 * SR)
+    t = np.arange(n) / SR
+    tone = np.sin(2 * np.pi * rng.choice([880, 988]) * t) * _env(n, 0.01, 0.04)
+    return np.concatenate([tone, np.zeros(int(0.1 * SR)), tone]) * 0.04
+
+
 def creak(rng):
     """A slow wooden door creak."""
     n = int(0.9 * SR)
@@ -116,12 +124,23 @@ def track(duration, cues, seed=7, kind="jungle"):
         water = _smooth(water, 90) * 1.2
     if kind == "ocean":
         water = _smooth(water, 40) * 0.8
-    if kind == "farm":  # no water bed
+    if kind in ("farm", "space"):  # no water bed
         water = water * 0
     out[:, 0] += water
     out[:, 1] += np.roll(water, SR // 3)
     for at, desc in cues:
         d = desc.lower()
+        if kind == "space":
+            put(bell(rng), at + 0.5, rng.uniform(0.2, 0.8))
+            put(bell(rng), at + 2.2, rng.uniform(0.2, 0.8))
+            if any(w in d for w in ("moon base", "establishing")):
+                put(beep(rng), at + 1.0, rng.uniform(0.3, 0.7))
+            if any(w in d for w in ("leaping", "trail", "planets")):
+                put(whoosh(rng), at + 0.8, rng.uniform(0.3, 0.7))
+            if any(w in d for w in ("walking", "sniffing", "trotting")):
+                for k in range(5):
+                    put(step(rng) * 0.6, at + 0.8 + k * 60 / 96, 0.5)
+            continue
         if kind == "farm":
             put(rustle(rng), at + 0.2, rng.uniform(0.3, 0.7))
             if any(w in d for w in ("establishing", "wide view", "garden", "sunrise")):

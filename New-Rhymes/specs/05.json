@@ -1,0 +1,217 @@
+{
+ "title": "Moonbeam Animal Astronauts",
+ "seed": 1505,
+ "music": {
+  "caption": "dreamy original children's synth pop waltz, celesta, soft analog synth, muted kick, plucked bass, airy pads, warm clear female lead vocal with small kids choir on the chorus, preschool nursery song, gentle and swaying, clean mix, short intro, no long instrumental breaks, very clear diction",
+  "bpm": 96,
+  "timesignature": "3",
+  "duration": 120,
+  "take": "plan_1506.wav"
+ },
+ "lyrics": [
+  [
+   "intro",
+   ""
+  ],
+  [
+   "verse",
+   "Little Puppy looks around\nWhere can my star map be found\nSniff the moon dust, wag my tail\nFollow every glowing trail"
+  ],
+  [
+   "chorus",
+   "Twinkle, wiggle, float so slow\nMoonbeam friends are set to go\nCount the stars, one two three\nSpace is full of friends for me"
+  ],
+  [
+   "verse",
+   "Bunny gives a happy hop\nBouncing high from top to top\nKoala climbs and holds on tight\nKitten taps a ball of light"
+  ],
+  [
+   "chorus",
+   "Twinkle, wiggle, float so slow\nMoonbeam friends are set to go\nCount the stars, one two three\nSpace is full of friends for me"
+  ],
+  [
+   "bridge",
+   "There it is, the map we knew\nFriends can find it, me and you\nBring it home and sit up high\nPicnic time beneath the sky"
+  ],
+  [
+   "chorus",
+   "Twinkle, wiggle, float so slow\nMoonbeam friends are set to go\nCount the stars, one two three\nSpace is full of friends for me"
+  ],
+  [
+   "outro",
+   "Twinkle, wiggle, float so slow\nGoodnight stars, we love you so"
+  ]
+ ],
+ "style": "photorealistic polished 3D animated film still, whimsical outer space, soft grey moon surface, lavender ringed planets, glowing stars, bright soft light on the subjects, sharp focus, gentle and child friendly",
+ "closeup_style": "photorealistic polished 3D animated film still, bright soft light, softly blurred starry space background with lavender planets, sharp detail on the subject, gentle and child friendly",
+ "ref_background": "on a plain soft grey ground in bright even light, nothing else in the picture, lifelike natural textures like a nature documentary",
+ "characters": {
+  "puppy": "a real young golden retriever puppy with a soft golden coat, floppy ears, dark eyes, black nose, four padded paws, a feathered tail, wearing a small plain blue harness",
+  "bunny": "a real young rabbit with soft short cream fur, long upright ears with pink inner skin, strong hind legs, whiskers and a round cotton tail",
+  "koala": "a real young koala with dense grey woolly fur, large fluffy rounded ears, broad black nose, pale chest and clawed paws",
+  "kitten": "a real young domestic kitten with fine tabby-and-white fur, triangular ears, short muzzle, whiskers, small paws and a long tail"
+ },
+ "motion_style": "Lively playful dancing with natural animal movements, floaty low gravity, smooth camera, the lighting and colours stay exactly as in the first frame.",
+ "scenery_style": "Empty quiet space scenery that stays the same, only stars twinkling and sparkles drifting, same colours and brightness as the first frame.",
+ "shots": [
+  [
+   "",
+   "wide establishing view of whimsical outer space: a soft grey moon surface with a friendly white moon base dome, lavender planets with colourful rings, glowing stars and planet Earth in the distance, empty scenery"
+  ],
+  [
+   "puppy",
+   "the puppy standing on the moon surface in front of the moon base, looking around, medium shot"
+  ],
+  [
+   "puppy",
+   "close-up of the puppy's face, curious dark eyes, stars behind"
+  ],
+  [
+   "puppy",
+   "the puppy sniffing the grey moon dust, side view"
+  ],
+  [
+   "puppy",
+   "the puppy beside a trail of small glowing golden star shapes leading across the moon"
+  ],
+  [
+   "",
+   "a trail of glowing golden stars floating across the moon surface toward a ringed lavender planet, empty scenery"
+  ],
+  [
+   "bunny",
+   "one single rabbit on the moon surface, side view, only one animal in the picture"
+  ],
+  [
+   "bunny",
+   "close-up of the bunny's face with long ears and whiskers"
+  ],
+  [
+   "bunny",
+   "the bunny leaping between two small round lavender moon rocks"
+  ],
+  [
+   "bunny,puppy",
+   "wide shot with a wide gap: the rabbit on the left and the puppy on the right on the moon surface"
+  ],
+  [
+   "koala",
+   "the koala gripping a smooth silver antenna pole on the moon base"
+  ],
+  [
+   "koala",
+   "close-up of the koala's face with broad black nose and fluffy ears"
+  ],
+  [
+   "koala",
+   "one single koala sitting on a small lavender moon rock, only one animal in the picture"
+  ],
+  [
+   "kitten",
+   "the kitten walking softly on the moon surface, side view"
+  ],
+  [
+   "kitten",
+   "close-up of the kitten's face with whiskers, stars behind"
+  ],
+  [
+   "kitten",
+   "the kitten raising one paw toward a floating glowing ball of light"
+  ],
+  [
+   "koala,kitten",
+   "wide shot with a wide gap: the koala on the left and the kitten on the right on the moon surface"
+  ],
+  [
+   "",
+   "colourful ringed planets and drifting sparkles above the moon horizon with Earth in the distance, empty scenery"
+  ],
+  [
+   "kitten",
+   "the kitten beside a glowing rolled paper star map lying on a moon rock"
+  ],
+  [
+   "puppy",
+   "the puppy with a glowing open paper star map spread on the ground in front of it"
+  ],
+  [
+   "puppy,koala",
+   "wide shot with a wide gap: the puppy on the left and the koala on the right with a glowing star map on the ground between them"
+  ],
+  [
+   "bunny,kitten",
+   "wide shot with a wide gap: the rabbit on the left and the kitten on the right beside the moon base"
+  ],
+  [
+   "",
+   "a cosy moon picnic on a checked blanket with a basket of fruit and star shaped biscuits beside the moon base, Earth in the sky, empty scenery"
+  ],
+  [
+   "puppy",
+   "the puppy sitting on a checked picnic blanket on the moon with Earth behind"
+  ],
+  [
+   "puppy,bunny,kitten",
+   "wide shot with large gaps, three animals in a line on the moon: the puppy on the left, the rabbit in the middle, the kitten on the right"
+  ],
+  [
+   "",
+   "wide group portrait on the moon at a picnic blanket, four separate animals sitting side by side with clear gaps: from left to right a golden puppy with floppy ears and a small blue harness, a cream rabbit with long upright ears, a grey koala with large fluffy ears, and a tabby-and-white kitten. Moon base and Earth behind"
+  ],
+  [
+   "",
+   "wide view of the moon base at night with glowing windows, ringed planets, twinkling stars and Earth, empty scenery"
+  ]
+ ],
+ "motion": {
+  "0": "The camera glides slowly forward toward the moon base.",
+  "1": "The golden puppy with floppy ears and a small blue harness looks left and right and wags its tail.",
+  "2": "The golden puppy with floppy ears and a small blue harness tilts its head one way then the other.",
+  "3": "The golden puppy with floppy ears and a small blue harness sniffs the ground and trots forward.",
+  "4": "The golden puppy with floppy ears and a small blue harness trots along the glowing trail, tail swishing.",
+  "5": "The camera follows the glowing star trail as the stars twinkle.",
+  "6": "The cream bunny with long upright ears makes springy hops across the moon dust.",
+  "7": "The cream bunny with long upright ears twitches its nose and flicks its ears.",
+  "8": "The cream bunny with long upright ears leaps high and floats down slowly.",
+  "9": "The cream bunny with long upright ears hops while the golden puppy with floppy ears and a small blue harness wags its tail and bounces.",
+  "10": "The grey koala with large fluffy ears climbs a little higher and looks around.",
+  "11": "The grey koala with large fluffy ears blinks and sways its head gently.",
+  "12": "The grey koala with large fluffy ears sways from side to side and lifts one paw.",
+  "13": "The tabby-and-white kitten walks softly forward with its long tail up.",
+  "14": "The tabby-and-white kitten looks up, blinks and turns its head.",
+  "15": "The tabby-and-white kitten bats gently at the floating glowing ball.",
+  "16": "The grey koala with large fluffy ears sways while the tabby-and-white kitten taps its paws and swishes its tail.",
+  "17": "The camera pans slowly across the planets while sparkles drift.",
+  "18": "The tabby-and-white kitten touches the glowing map with one paw.",
+  "19": "The golden puppy with floppy ears and a small blue harness wags its tail happily and lowers its nose to the glowing map.",
+  "20": "The golden puppy with floppy ears and a small blue harness wags its tail while the grey koala with large fluffy ears nods its head.",
+  "21": "The cream bunny with long upright ears hops while the tabby-and-white kitten steps side to side.",
+  "22": "The camera moves slowly closer to the picnic.",
+  "23": "The golden puppy with floppy ears and a small blue harness sits, wags its tail and tilts its head.",
+  "24": "The golden puppy with floppy ears and a small blue harness, the cream bunny with long upright ears and the tabby-and-white kitten bounce and sway together.",
+  "25": "Every animal stays in its place and keeps its own face: the golden puppy with floppy ears and a small blue harness, the cream bunny with long upright ears, the grey koala with large fluffy ears and the tabby-and-white kitten bob their heads happily.",
+  "26": "The camera pulls slowly back from the moon base."
+ },
+ "thumbnail": [
+  "puppy,bunny,kitten",
+  "cheerful portrait of exactly three animals side by side with clear gaps between them, puppy, rabbit and kitten looking at the camera, in the lower two thirds with open starry sky above them"
+ ],
+ "thumbnail_text_bottom": 108,
+ "thumbnail_outline": "#2A1F63",
+ "sfx": "space",
+ "size": [
+  1024,
+  576
+ ],
+ "reseed": {
+  "shot_01": 1,
+  "shot_03": 1,
+  "shot_04": 3,
+  "shot_08": 1,
+  "shot_10": 1,
+  "shot_15": 1,
+  "shot_23": 1,
+  "shot_24": 1,
+  "thumb": 1
+ }
+}
